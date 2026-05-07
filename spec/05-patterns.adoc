@@ -27,7 +27,7 @@ ex:book-001
 .
 ----
 
-Now we can see the different roles played by the persons - "author" and "editor" - but this is limied to a defined set of predicates.
+Now we can see the different roles played by the persons - "author" and "editor" - but this is limited to a defined set of predicates.
 
 Instead, we can use the _qualified relation_ pattern (see https://patterns.dataincubator.org/book/qualified-relation.html[ref]) that interposes a node (data object) between the two related objects - a book and a person - and attached qualifying information to that node. Using this pattern, the above example could be represented like this:
 
