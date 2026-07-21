@@ -1,0 +1,58 @@
+PREFIX dcterms: <http://purl.org/dc/terms/>
+PREFIX prof: <http://www.w3.org/ns/dx/prof/>
+PREFIX role: <http://www.w3.org/ns/dx/prof/role/>
+PREFIX schema: <https://schema.org/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+<https://linked.data.gov.au/def/nsl/profile>
+    a prof:Profile ;
+    dcterms:created "2023-10-15"^^xsd:date ;
+    dcterms:creator <https://linked.data.gov.au/org/canbr> ;
+    dcterms:description "The machine-readable profile definition for the National Species List Semantic Web Model. It identifies the specifications profiled by the model and its published resources."@en ;
+    dcterms:issued "2026-07-21"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-07-21"^^xsd:date ;
+    dcterms:publisher <https://linked.data.gov.au/org/canbr> ;
+    dcterms:contributor <https://kurrawong.ai> ;
+    schema:codeRepository "https://github.com/Kurrawong/nsl-model"^^xsd:anyURI ;
+    dcterms:title "National Species List Semantic Web Model Profile"@en ;
+    prof:hasResource
+        <https://linked.data.gov.au/def/nsl/profile/definition> ,
+        <https://linked.data.gov.au/def/nsl/profile/specification> ;
+    prof:hasToken "nsl" ;
+    prof:isProfileOf
+        <http://purl.org/ontology/bibo/> ,
+        <http://purl.org/spar/cito/> ,
+        <http://www.w3.org/2004/02/skos/core> ,
+        <http://www.w3.org/ns/prov#> ,
+        <https://linked.data.gov.au/def/cn> ,
+        <https://schema.org/> ;
+.
+
+<https://linked.data.gov.au/def/nsl/profile/definition>
+    a prof:ResourceDescriptor ;
+    dcterms:format "text/turtle" ;
+    dcterms:title "NSL profile definition"@en ;
+    prof:hasArtifact "https://kurrawong.github.io/nsl-model/profile.ttl"^^xsd:anyURI ;
+    prof:hasRole role:profile-definition ;
+.
+
+<https://linked.data.gov.au/def/nsl/profile/specification>
+    a prof:ResourceDescriptor ;
+    dcterms:format "text/html" ;
+    dcterms:title "NSL model specification"@en ;
+    prof:hasArtifact "https://kurrawong.github.io/nsl-model/spec.html"^^xsd:anyURI ;
+    prof:hasRole role:specification ;
+.
+
+<https://linked.data.gov.au/org/canbr>
+    a schema:Organization ;
+    schema:name "Centre for Australian National Biodiversity Research" ;
+    schema:url <https://www.anbg.gov.au/cpbr/> ;
+.
+
+<https://kurrawong.ai>
+    a schema:Organization ;
+    schema:name "KurrawongAI" ;
+    schema:url <https://kurrawong.ai> ;
+.

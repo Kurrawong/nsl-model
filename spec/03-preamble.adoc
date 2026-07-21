@@ -27,7 +27,7 @@ The following terms are used in this document
 [[IRI]]
 IRI:: An _Internationalized Resource Identifier_ is a web address-style URL that is used as an identifier for something. It may be for a real-world object, e.g. `https://linked.data.gov.au/dataset/qldgeofeatures/AnakieProvince` identifies the Queensland Geological Feature _Anakie Province_ or for data only, e.g. `https://schema.org/marginOfError` which is for a predicate that links a margin of error value to a result.
 +
-IRIs do not have to resolve - go somewhere online when clicked - but they do have to follow ll the rules for URLs such as having no spaces.
+IRIs do not have to resolve - go somewhere online when clicked - but they do have to follow all the rules for URLs, such as having no spaces.
 
 [[Class]]
 Class:: Within formal <<OWL, OWL>> modelling a class is a set of objects exhibiting common properties. For example, the set of all people who are studying could be defined as being within a _Student_ class.
@@ -39,7 +39,7 @@ Knowledge Graph:: A data holding that implements node-edge-node (graph) data str
 Linked Data:: A series of technologies and methodologies for the publication of data on the Internet. Uses <<RDF, RDF>> as its underlying data structure, <<OWL, OWL>> as its data model and the common mechanics of the Domain Name System (DNS) and the Hypertext Transfer Protocol (HTTP) to identify and share its data.
 
 [[OWL]]
-OWL:: The OWL 2 Web Ontology Language , informally OWL, is an ontology language for the Semantic Web with formally defined meaning. OWL 2 ontologies provide classes, properties, individuals, and data values and are stored as Semantic Web documents. OWL 2 ontologies can be used along with information written in <<RDF, RDF>>, and OWL 2 ontologies themselves are primarily exchanged as RDF documents - <<OWL2, OWL>>
+OWL:: The OWL 2 Web Ontology Language, informally OWL, is an ontology language for the Semantic Web with formally defined meaning. OWL 2 ontologies provide classes, properties, individuals, and data values and are stored as Semantic Web documents. OWL 2 ontologies can be used along with information written in <<RDF, RDF>>, and OWL 2 ontologies themselves are primarily exchanged as RDF documents - <<OWL2, OWL>>
 
 [[Predicate]]
 Predicate:: Predicates, within formal <<OWL, OWL>> modelling, are the defined relations between objects of different classes (see <<Class>>) and also between objects and simple data values such as numbers and dates. For example, if _Person X_ "knows" _Person Y_, then we can use a predicate of `knows` to relate them.
@@ -52,7 +52,7 @@ RDF:: The Resource Description Framework (RDF) is a framework for representing i
 [[RDFS]]
 RDFS:: RDF Schema provides a data-modelling vocabulary for RDF data. RDF Schema is an extension of the basic RDF vocabulary - <<RDFSSPEC, RDFSSPEC>>
 
-[[SeamanticWeb]]
+[[SemanticWeb]]
 Semantic Web:: A vision of a machine-understandable Internet, created in the year 2000, and thought to be attainable through the use of Linked Data.
 
 [[SPARQL]]
@@ -71,11 +71,11 @@ Namespaces for model, vocabulary and validator elements are assigned the followi
 
 [frame=none, grid=none, cols="1, 4, 4"]
 |===
-| *`nsl`*: | *https://linked.data.gov.au/def/nsl* | *This data model's namespace*
+| *`nsl`*: | *https://linked.data.gov.au/def/nsl/* | *This data model's namespace*
 | `abis`: | https://linked.data.gov.au/def/abis | https://linked.data.gov.au/def/abis[Australian Biodiversity Information Standard]
 | `bibo`: | http://purl.org/ontology/bibo/ | https://www.dublincore.org/specifications/bibo/[Bibliographic Ontology, BIBO]
 | `biro`: | http://purl.org/spar/biro/ | http://www.sparontologies.net/ontologies/biro[BiRO], the Bibliographic Reference Ontology
-| `cito`: | http://purl.org/spar/cito/ | http://www.sparontologies.net/ontologies/cito[CITO], the Citation Typing Ontology Ontology
+| `cito`: | http://purl.org/spar/cito/ | http://www.sparontologies.net/ontologies/cito[CITO], the Citation Typing Ontology
 | `ex`: | http://example.com/ | A non-resolving namespace for examples
 | `owl`: | http://www.w3.org/2002/07/owl# | <<OWL2, OWL>> ontology
 | `prov`: | http://www.w3.org/ns/prov# | <<PROV, PROV>> ontology

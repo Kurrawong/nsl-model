@@ -5,7 +5,7 @@ This section details not only model elements defined in this model but also mode
 === auNSL Semantic Web Model
 
 [#fig-owl,link=../img/owl.svg]
-.A formal overview of the auNSL Semantic Web Model showing <<Class, Classes>> and <<Predicate, Predicates>> with the Classes defined by this model in green and those inherited from elsewhere in white using notation described in the <<Diagram Conventions, Diagram Conventions section>> . Namespace prefixes for each figure element are given such as ":" & "sdo:" so elements' full IRIs can be understood. See the <<Namespaces, Namespaces>> section for their interpretation. This figure extends <<fig-overview>> above.
+.A formal overview of the auNSL Semantic Web Model showing <<Class, Classes>> and <<Predicate, Predicates>>, with the Classes defined by this model in green and those inherited from elsewhere in white, using notation described in the <<Diagram Conventions, Diagram Conventions section>>. Namespace prefixes for each figure element are given, such as ":" and "sdo:", so elements' full IRIs can be understood. See the <<Namespaces, Namespaces>> section for their interpretation. This figure extends <<fig-overview>> above.
 image::../img/owl.svg[auNSL OWL Data Model overview,align="center"]
 
 ==== Classes
@@ -17,6 +17,7 @@ image::../img/owl.svg[auNSL OWL Data Model overview,align="center"]
 * <<nsl:Usage, Usage>>
 * <<sdo:CreativeWork, Creative Work>>
 * <<cito:Citation, Citation>>
+* <<prov:Agent, Agent>>
 * <<rdfs:Resource, Resource>>
 
 [[nsl:Taxon]]
@@ -254,8 +255,8 @@ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 | https://www.w3.org/TR/skos-reference/#prefLabel[Preferred Label] | Agent
 | https://www.w3.org/TR/skos-reference/#definition[Definition] | An agent is something that bears some form of responsibility for an activity taking place, for the existence of an entity, or for another agent's activity
 | https://www.w3.org/TR/rdf12-schema/#ch_isdefinedby[Is Defined By] | <<PROV, PROV>>
-| https://www.w3.org/TR/skos-reference/#scopeNote[Scope Note] | This class is not expected to be used directly, instead use `sdo:Person` & `sdo:Organization`
-| Expected Properties | <<sdo:name, name>>, inbound: <<prov:agent, agent>>, <<prov:agent, agent>>
+| https://www.w3.org/TR/skos-reference/#scopeNote[Scope Note] | This class is not expected to be used directly; instead, use `sdo:Person` and `sdo:Organization`
+| Expected Properties | <<sdo:name, name>>, inbound: <<prov:agent, agent>>
 | https://www.w3.org/TR/skos-reference/#example[Example] a|
 [source, turtle]
 ----
@@ -329,17 +330,17 @@ ex:book-001
 | <<IRI, IRI>> | `cn:isNameFor`
 | https://www.w3.org/TR/skos-reference/#prefLabel[Preferred Label] | is name for
 | https://www.w3.org/TR/skos-reference/#definition[Definition] | The inverse of `<<sdo:name, name>>`
-| https://www.w3.org/TR/rdf12-schema/#ch_isdefinedby[Is Defined By] | This model
+| https://www.w3.org/TR/rdf12-schema/#ch_isdefinedby[Is Defined By] | <<CN, Compound Names>>
 | https://www.w3.org/TR/owl-primer/#a_InverseObjectProperties[Inverse Of] | `<<sdo:name, name>>`
 | https://www.w3.org/TR/skos-reference/#example[Example] a| [source,turtle]
 ----
 PREFIX ex: <http://example.com/>
-PREFIX nsl: <https://linked.data.gov.au/def/nsl/>
+PREFIX cn: <https://linked.data.gov.au/def/cn/>
 PREFIX sdo: <https://schema.org/>
 
 ex:taxon-51851883 sdo:name ex:taxonName-83727 .
 
-ex:taxonName-83727 nsl:isNameFor ex:taxon-51851883 .
+ex:taxonName-83727 cn:isNameFor ex:taxon-51851883 .
 ----
 |===
 
@@ -375,6 +376,7 @@ ex:taxonName-83727 nsl:isNameFor ex:taxon-51851883 .
 | https://www.w3.org/TR/rdf12-schema/#ch_domain[Domain] | `<<nsl:Usage, Usage>>`
 | https://www.w3.org/TR/rdf12-schema/#ch_range[Range] | `<<rdfs:Resource, Resource>>`
 | https://www.w3.org/TR/skos-reference/#scopeNote[Scope Note] | This predicate is a renamed version of <<CITO, CITO>>'s `cito:hasCitedEntity`
+| http://www.w3.org/2002/07/owl#equivalentProperty[Equivalent Property] | `cito:hasCitedEntity`
 | https://www.w3.org/TR/skos-reference/#example[Example] | See example for `<<nsl:Usage, Usage>>`
 |===
 
@@ -389,8 +391,7 @@ ex:taxonName-83727 nsl:isNameFor ex:taxon-51851883 .
 | https://www.w3.org/TR/skos-reference/#prefLabel[Preferred Label] | cites
 | https://www.w3.org/TR/skos-reference/#definition[Definition] | The citing entity cites the cited entity
 | https://www.w3.org/TR/rdf12-schema/#ch_isdefinedby[Is Defined By] | <<CITO, CITO>>
-| https://www.w3.org/TR/skos-reference/#scopeNote[Scope Note] | This is schema.org's equivalent to <<SDO, SDO>>'s `<<sdo:citation, sdo:citation>>`. The NSL model uses this predicate as a shortcut between citing and cited resources
-| http://www.w3.org/2002/07/owl#equivalentProperty[Equivalent Property] | `cito:hasCitingEntity`
+| https://www.w3.org/TR/skos-reference/#scopeNote[Scope Note] | This corresponds to <<SDO, SDO>>'s `<<sdo:citation, sdo:citation>>`. The NSL model uses this predicate as a shortcut between citing and cited resources
 | https://www.w3.org/TR/skos-reference/#example[Example] | See example for `<<nsl:Usage, Usage>>`
 |===
 
@@ -420,7 +421,7 @@ ex:taxonName-83727 nsl:isNameFor ex:taxon-51851883 .
 | https://www.w3.org/TR/skos-reference/#prefLabel[Preferred Label] | citation
 | https://www.w3.org/TR/skos-reference/#definition[Definition] | A citation or reference to another creative work, such as another publication, web page, scholarly article, etc.
 | https://www.w3.org/TR/rdf12-schema/#ch_isdefinedby[Is Defined By] | <<SDO, SDO>>
-| https://www.w3.org/TR/skos-reference/#scopeNote[Scope Note] | This is schema.org's equivalent to <<CITO, CITO>>'s `<<cito:cites, cito:cites>>`. The NSL model uses this predicate as a shortcut between citing and cited resources
+| https://www.w3.org/TR/skos-reference/#scopeNote[Scope Note] | This corresponds to <<CITO, CITO>>'s `<<cito:cites, cito:cites>>`. The NSL model uses this predicate as a shortcut between citing and cited resources
 | https://www.w3.org/TR/skos-reference/#example[Example] | See the example for <<nsl:Usage, Usage>>
 |===
 
@@ -431,7 +432,7 @@ ex:taxonName-83727 nsl:isNameFor ex:taxon-51851883 .
 //|===
 //| Property | Value
 //
-//| <<IRI, IRI>> | `nsl:cited`
+//| <<IRI, IRI>> | `prov:wasAttributedTo`
 //| https://www.w3.org/TR/skos-reference/#prefLabel[Preferred Label] | was attributed to
 //| https://www.w3.org/TR/skos-reference/#definition[Definition] | Attribution is the ascribing of an entity to an agent
 //| https://www.w3.org/TR/rdf12-schema/#ch_isdefinedby[Is Defined By] | <<PROV, PROV>>
@@ -447,7 +448,7 @@ ex:taxonName-83727 nsl:isNameFor ex:taxon-51851883 .
 |===
 | Property | Value
 
-| <<IRI, IRI>> | `nsl:cited`
+| <<IRI, IRI>> | `prov:qualifiedAttribution`
 | https://www.w3.org/TR/skos-reference/#prefLabel[Preferred Label] | qualified attribution
 | https://www.w3.org/TR/skos-reference/#definition[Definition] | Attribution is the ascribing of an entity to an agent. When an entity e is attributed to agent ag, entity e was generated by some unspecified activity that in turn was associated to agent ag. Thus, this relation is useful when the activity is not known, or irrelevant.
 | https://www.w3.org/TR/rdf12-schema/#ch_isdefinedby[Is Defined By] | <<PROV, PROV>>
@@ -516,12 +517,27 @@ The _background models_ in this model are all those standard or common ontologie
 
 | <<SDO, schema.org>> | A general-purpose semantic web model in wide use | Used for many general predicates and classes, such as <<sdo:name, name>>
 
+| https://linked.data.gov.au/def/cn[Compound Names] | A model for names composed from structured parts | Used to represent structured taxon and agent names
+
+| <<BIBO, BIBO>> | A model for describing bibliographic resources | Used to describe publication details associated with taxon name usages
+
+| <<CITO, CiTO>> | A model for describing citations and their relationships | Profiled by the NSL `Usage`, `citing` and `cited` model elements
+
+| <<PROV, PROV-O>> | A model for provenance and attribution | Used to associate resources with agents and their roles
+
+| <<SKOS, SKOS>> | A model for knowledge organisation systems | Used for labels, definitions and other descriptive annotations
+
 |===
 
 === Profile Definition
 
-The relations of this model to the Background Models it inherits from are given in _Profiles Vocabulary_ <<PROF>> terms in a formal "profile definition". That definition is related here in human-readable form and in machine-readable form (RDF) at:
+The relations of this model to the Background Models it inherits from are given in _Profiles Vocabulary_ <<PROF>> terms in a formal "profile definition". The profile definition identifies the background specifications listed above and describes the published resources that form this model.
 
-* https://linked.data.gov.au/def/nsl/profile
+The profile is identified by https://linked.data.gov.au/def/nsl/profile and its machine-readable definition is published as https://kurrawong.github.io/nsl-model/profile.ttl[profile.ttl].
 
-#TODO: write up profile definition#
+The machine-readable profile currently identifies these resources:
+
+* this human-readable model specification, with the PROF role `role:specification`
+* the RDF profile definition, with the PROF role `role:profile-definition`
+
+Model vocabularies, validators and mappings will be added to the profile definition when canonical artefacts for them are published.

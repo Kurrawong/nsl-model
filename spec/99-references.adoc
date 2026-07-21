@@ -2,6 +2,8 @@
 
 [[ABIS]] [ABIS]:: Department of Climate Change, Energy and the Environment, _Australian Biodiversity Information Standard_ (2023). https://linked.data.gov.au/def/abis
 
+[[BIBO]] [BIBO]:: DCMI Bibliographic Metadata Task Group, _The Bibliographic Ontology_ (2009). https://www.dublincore.org/specifications/bibo/
+
 [[CITO]] [CITO]:: Peroni, S., Shotton, D., _FaBiO and CiTO: ontologies for describing bibliographic resources and citations_. In Journal of Web Semantics: Science, Services and Agents on the World Wide Web, 17 (December 2012): 33-43. Amsterdam, The Netherlands: Elsevier. https://doi.org/10.1016/j.websem.2012.08.001. Online access at http://www.sparontologies.net/ontologies/cito
 
 [[CN]] [CN]:: Australian Government Linked Data Working Group, _Compound Naming Model_, Australian Government Semantic Web Ontology (2023). https://linked.data.gov.au/def/cn
@@ -12,7 +14,7 @@
 
 [[ISO19105]] [ISO19105]:: International Organization for Standardization, _ISO 19105: Geographic information — Conformance and testing_ (2022). https://www.iso.org/standard/76457.html
 
-[[ISO19156]] [ISO19156]:: International Organization for Standardization, _ISO 19156:2011 Geographic information – Observations and measurements_ (2011). DOI: https://doi.org/https://doi.org/10.13140%2F2.1.1142.3042[https://doi.org/10.13140%2F2.1.1142.3042]
+[[ISO19156]] [ISO19156]:: International Organization for Standardization, _ISO 19156:2011 Geographic information – Observations and measurements_ (2011). DOI: https://doi.org/10.13140%2F2.1.1142.3042[10.13140/2.1.1142.3042]
 
 [[JSON-LD]] [JSON-LD]:: World Wide Web Consortium, _JSON-LD 1.1: A JSON-based Serialization for Linked Data_, W3C Recommendation (16 July 2020). https://www.w3.org/TR/json-ld11/
 
@@ -28,9 +30,9 @@
 
 [[PROF]] [PROF]:: World Wide Web Consortium, _The Profiles Vocabulary_, W3C Working Group Note (18 December 2019). https://www.w3.org/TR/dx-prof/
 
-[[PROV]] [PROV]:: World Wide Web Consortium, _PROV-O: The PROV Ontology_, W3C Recommendation (30 February 2013). https://www.w3.org/TR/prov-o/
+[[PROV]] [PROV]:: World Wide Web Consortium, _PROV-O: The PROV Ontology_, W3C Recommendation (30 April 2013). https://www.w3.org/TR/prov-o/
 
-[[QUDT]] [QUDT]:: _QUDT Consortium, _Quantities Units, Dimensions & Types Ontology_, https://qudt.org/
+[[QUDT]] [QUDT]:: _QUDT Consortium_, _Quantities Units, Dimensions & Types Ontology_, https://qudt.org/
 
 [[TIME]] [TIME]:: World Wide Web Consortium, _Time Ontology in OWL_, W3C Candidate Recommendation (26 March 2020). https://www.w3.org/TR/owl-time/
 

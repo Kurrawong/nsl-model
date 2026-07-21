@@ -4,7 +4,7 @@ Patterns are arrangements of elements of a model designed for some purpose. This
 
 === Qualified Relations
 
-In graph modelling, as per <<RDF, RDF>> and <<OWL, OWL>>, objects are associate with binary relations which are _unqualified_. For example, a `<<sdo:CreativeWork, Creative Work>>`, such as a book, might be attributed to multiple `<<sdo:Person, Person>>` instances like this:
+In graph modelling, as per <<RDF, RDF>> and <<OWL, OWL>>, objects are associated through binary relations which are _unqualified_. For example, a `<<sdo:CreativeWork, Creative Work>>`, such as a book, might be attributed to multiple `sdo:Person` instances like this:
 
 ----
 ex:book-001
@@ -29,7 +29,7 @@ ex:book-001
 
 Now we can see the different roles played by the persons - "author" and "editor" - but this is limited to a defined set of predicates.
 
-Instead, we can use the _qualified relation_ pattern (see https://patterns.dataincubator.org/book/qualified-relation.html[ref]) that interposes a node (data object) between the two related objects - a book and a person - and attached qualifying information to that node. Using this pattern, the above example could be represented like this:
+Instead, we can use the _qualified relation_ pattern (see https://patterns.dataincubator.org/book/qualified-relation.html[ref]) that interposes a node (data object) between the two related objects - a book and a person - and attaches qualifying information to that node. Using this pattern, the above example could be represented like this:
 
 ----
 ex:book-001
@@ -45,9 +45,11 @@ ex:book-001
 .
 ----
 
-Here, the same information is conveyed as in the previous example however the roles - "author" & "editor" - can be defined in an expandable, or even multiple, vocabularies of terms and do not need to be drawn from a ontology containing predicates. This make the expansion and even alteration of roles much easier.
+Here, the same information is conveyed as in the previous example. However, the roles - "author" and "editor" - can be defined in an expandable vocabulary, or even multiple vocabularies, and do not need to be drawn from an ontology of predicates. This makes the expansion and alteration of roles much easier.
 
-For a `<<nsl:TaxonName, TaxonName>>` object, multiple usages - instances of `<<nsl:Usage, Usage>>` - are likely to exist and it is important to indicate which of them is the "accepted use". If no qualified relations are used, this model's predicate `<<nsl:isCitedBy, nsl:isCitedBy>>` can be used to relate the objects, but they cannot be differentiated, like this:
+NOTE: The properties `nsl:isCitedBy` and `nsl:qualifiedCitation` used in the following draft pattern are not defined in the <<Model, Model section>>. Their intended relationship to `cito:isCitedBy` and the final qualified-citation pattern requires resolution before this section is formalised.
+
+For a `<<nsl:TaxonName, TaxonName>>` object, multiple usages - instances of `<<nsl:Usage, Usage>>` - are likely to exist and it is important to indicate which of them is the "accepted use". If no qualified relations are used, the draft property `nsl:isCitedBy` can be used to relate the objects, but they cannot be differentiated, like this:
 
 ----
 <http://example.com/taxonName/94766>
@@ -109,7 +111,7 @@ This _qualified relation_ pattern representation of name usage can include tempo
 .
 ----
 
-In the above example, two `<<nsl:Usage, Usage>>` instances are indicated as having the role of "accepted", but they are further qualified with temporal extents meaning that there has not been more than one "accepted" use here.
+In the above example, one `<<nsl:Usage, Usage>>` instance is indicated as having the role of "accepted" and is qualified with a temporal extent.
 
 === Citations
 
@@ -128,9 +130,9 @@ ex:frankenstein
 .
 ----
 
-This simple form of citation does not cater for qualification of the citation (see the <<Qualified Relations, Qualified Relations section>> above) or for the indication or part citation: which part of _Frankenstein_ was cited.
+This simple form of citation does not cater for qualification of the citation (see the <<Qualified Relations, Qualified Relations section>> above) or for indicating a part citation: which part of _Frankenstein_ was cited.
 
-Detailed citation models handle these issues and the <<CITO, Citation Typing Ontology (CiTO)>> model which interposes a `Citation` object between the _citing_ and a _cited_ objects, following the <<Qualified Relations, Qualified Relations>> pattern to which qualifying details can be related, like this:
+Detailed citation models handle these issues. The <<CITO, Citation Typing Ontology (CiTO)>> interposes a `Citation` object between the _citing_ and _cited_ objects, following the <<Qualified Relations, Qualified Relations>> pattern, so that qualifying details can be related to the citation, like this:
 
 ----
 ex:citation-x
@@ -146,10 +148,10 @@ Here `ex:highschool-essay-x` cited `ex:frankenstein` in the manner of a critique
 In this model, we adopt the CITO cited/citing pattern with renamed predicates of `cito:hasCitingEntity` -> `nsl:citing` and `cito:hasCitedEntity` -> `nsl:cited` and make an equivalence to the unqualified citation pattern of schema.org whereby the predicate path `sdo:citation` == (inverse of) `cito:hasCitingEntity` / `cito:hasCitedEntity`, as per the following figure:
 
 [#fig-citation,link=../img/citation.svg]
-.CITO's citation patten adapted with red predicates inferred and green predicates created here as equivalents
-image::../img/citation.svg[CITO's citation patten adapted,align="center",width=550]
+.CITO's citation pattern adapted with red predicates inferred and green predicates created here as equivalents
+image::../img/citation.svg[CITO's citation pattern adapted,align="center",width=550]
 
-The representation of citation of specific parts of a cited work are not provided for directly by CITO but are partly support by the use of in-text reference pointers in the CITO sibling ontology http://www.sparontologies.net/ontologies/c4o[C4O] able to be indicated. Another CITO sibling ontology, http://www.sparontologies.net/ontologies/doco[DOCO], provides for detailed document part modelling which allows citations to indicate a part of a document (a `Creative Work`) but only if that document has been decomposed into addressable parts.
+CITO does not directly represent citations of specific parts of a cited work. Its sibling ontology http://www.sparontologies.net/ontologies/c4o[C4O] provides in-text reference pointers, while another sibling ontology, http://www.sparontologies.net/ontologies/doco[DOCO], provides detailed document-part modelling. DOCO allows a citation to indicate part of a document (a `Creative Work`) when that document has been decomposed into addressable parts.
 
 The reasonably well-known (in ontology circles) https://www.dublincore.org/specifications/bibo/[BIBO] ontology for "expressing citations and bibliographic references" allows for standard scholarly citation element representation: page numbers, journal volumes and so on.
 

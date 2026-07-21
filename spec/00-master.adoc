@@ -31,7 +31,7 @@ image::../img/simple.svg[Model Overview,align="center"]
 | *Name* | National Species List - Semantic Web Model
 | *Definition* | A Semantic Web expression of the data structure of the content of the https://biodiversity.org.au/nsl/[National Species List].
 | *Created* | 2023-10-15
-| *Modified* | 2024-03-15
+| *Modified* | 2026-07-21
 | *Issued* | _Not Yet_
 | *Version* | 1.0
 | *Creator* | https://linked.data.gov.au/org/canbr[Centre for Australian National Biodiversity Research (CANBR)] +

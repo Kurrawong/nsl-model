@@ -13,7 +13,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout
-      uses: actions/checkout@v2.3.1
+      uses: actions/checkout@v4
+
+    - name: Parse RDF sources
+      run: |
+        python -m pip install rdflib
+        python -c "from rdflib import Graph; Graph().parse('profile.ttl'); Graph().parse('model.ttl')"
 
     - name: Build
       working-directory: ./
@@ -34,6 +39,15 @@ jobs:
 
         # echo "Add model RDF file to docs/"
         cp model.ttl docs/model.ttl
+
+        # echo "Add profile definition to docs/"
+        cp profile.ttl docs/profile.ttl
+
+    - name: Check publication artifacts
+      run: |
+        test -s docs/profile.ttl
+        grep -q 'href="https://kurrawong.github.io/nsl-model/profile.ttl"' docs/spec.html
+        python -c "from rdflib import Graph; Graph().parse('docs/profile.ttl')"
     - name: Deploy 🚀
       uses: JamesIves/github-pages-deploy-action@releases/v3
       with:
